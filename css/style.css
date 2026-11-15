@@ -1,0 +1,824 @@
+/* ============================================================================
+   SANSPHERE PHARMA | STYLE.CSS SECTION GUIDE
+   ============================================================================
+   STATUS: Temporary design, awaiting client approval.
+   FILE: css/style.css (loaded after css/bootstrap.min.css)
+   IMPORTANT: Bootstrap grid, spacing, and utility classes are in bootstrap.min.css.
+
+   QUICK NAVIGATION (search the exact section heading in VS Code / Ctrl+F):
+   01. DESIGN TOKENS                 - Shared across all pages (:root variables)
+   02. SHARED TEMPLATE UTILITIES     - Back-to-top, helpers, loading spinner
+   03. SHARED BUTTONS                - Button styling, circular buttons, icon boxes
+   04. SHARED NAVIGATION             - Navbar, logo, links, dropdown, breakpoints
+   05. SHARED PAGE HEADER            - Hero, breadcrumbs, carousel styles
+   06. SHARED FEATURE COMPONENTS     - Feature banners, tabs, progress
+   07. SHARED ABOUT COMPONENTS       - About image/fact circles, video modal
+   08. SHARED SERVICES               - Service card and hover overlay
+   09. SHARED TEAM COMPONENTS        - Team cards and social hover
+   10. SHARED TESTIMONIALS           - Testimonial section and carousel controls
+   11. SHARED CONTACT                - Contact information dividers
+   12. SHARED FOOTER                 - Footer links, background and copyright
+   13. ABOUTUS.HTML / MISSION VISION - Our Company right-column cards
+   14. ABOUTUS.HTML / INFRASTRUCTURE - Three-stage timeline and roadmap cards
+   15. GLOBAL TYPOGRAPHY             - Body, headings, navbar and button fonts
+
+   SCOPE NOTES:
+   - "SHARED" means a reusable selector, not proof every page uses it.
+   - Page-specific components are mapped to the uploaded aboutus.html.
+   - Change theme variables in section 01 before changing individual colours.
+   - Changing shared selectors can affect multiple pages; test before deployment.
+   ============================================================================ */
+
+/* ============================================================================
+   01 | DESIGN TOKENS | SHARED ACROSS ALL PAGES
+   HTML: no matching class needed; variables are consumed using var(--name).
+   --ssp-* = brand palette; --sp-* = temporary fonts, cards and roadmap tokens.
+   Change here to update components that reference these tokens.
+   ============================================================================ */
+:root {
+  --ssp-ocean: #124B82;
+  --ssp-ocean-light: #247FB9;
+  --ssp-navy: #071B35;
+  --ssp-purple: #321354;
+  --ssp-purple-light: #62348F;
+  --ssp-magenta: #A71A67;
+  --ssp-cyan: #20BBD5;
+  --ssp-surface-alt: #F5F9FC;
+
+  --sp-font-heading: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sp-font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sp-heading-color: var(--ssp-navy);
+  --sp-text-color: #344b63;
+  --sp-card-text-color: #142c50;
+  --sp-card-bg: var(--bs-white, #fff);
+  --sp-card-border: #dce4ee;
+  --sp-roadmap-line: #cdd8e6;
+  --sp-accent-green: #16843a;
+  --sp-accent-purple: var(--ssp-purple);
+  --sp-radius-card: 14px;
+  --sp-shadow-card: 0 3px 12px rgba(3, 27, 78, 0.05);
+  --sp-shadow-card-hover: 0 12px 28px rgba(3, 27, 78, 0.10);
+}
+
+/* ============================================================================
+   02 | SHARED TEMPLATE UTILITIES | MULTIPLE PAGES
+   HTML: .back-to-top, .fw-medium, #spinner
+   PURPOSE: Scroll-to-top control, font-weight helper, loading spinner.
+   ============================================================================ */
+
+.back-to-top {
+  position: fixed;
+  display: none;
+  right: 30px;
+  bottom: 30px;
+  z-index: 99;
+}
+
+.fw-medium {
+  font-weight: 500;
+}
+
+/*** Spinner ***/
+#spinner {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease-out, visibility 0s linear 0.5s;
+  z-index: 99999;
+}
+
+#spinner.show {
+  transition: opacity 0.5s ease-out, visibility 0s linear 0s;
+  visibility: visible;
+  opacity: 1;
+}
+
+/* ============================================================================
+   03 | SHARED BUTTONS & ICONS | MULTIPLE PAGES
+   HTML SELECTORS: .btn, .btn-primary, .btn-secondary, .btn-square, .icon-box-*
+   PURPOSE: Button transitions, sizes, circular icons and decorative dots.
+   ============================================================================ */
+.btn {
+  transition: 0.5s;
+  font-weight: 500;
+}
+
+.btn-primary,
+.btn-outline-primary:hover {
+  color: var(--bs-light);
+}
+
+.btn-secondary,
+.btn-outline-secondary:hover {
+  color: var(--bs-white);
+}
+
+.btn-square {
+  width: 38px;
+  height: 38px;
+}
+
+.btn-sm-square {
+  width: 32px;
+  height: 32px;
+}
+
+.btn-lg-square {
+  width: 48px;
+  height: 48px;
+}
+
+.btn-square,
+.btn-sm-square,
+.btn-lg-square {
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+  font-weight: normal;
+}
+
+.dot {
+  height: 25px;
+  width: 25px;
+  background-color: var(--ssp-purple);
+  border-radius: 50%;
+  display: inline-block;
+  position: relative;
+  padding: 0 0 10px 10px;
+  z-index: 1;
+}
+
+.icon-box-primary,
+.icon-box-light {
+  position: relative;
+  padding: 0 0 10px 10px;
+  z-index: 1;
+}
+
+.icon-box-primary i,
+.icon-box-light i {
+  font-size: 60px;
+  line-height: 0;
+}
+
+.icon-box-primary::before,
+.icon-box-light::before {
+  position: absolute;
+  content: "";
+  width: 35px;
+  height: 35px;
+  left: 0;
+  bottom: 0;
+  border-radius: 35px;
+  transition: 0.5s;
+  z-index: -1;
+}
+
+.icon-box-primary::before {
+  background: var(--ssp-purple);
+}
+
+.icon-box-light::before {
+  background: var(--bs-light);
+}
+
+/* ============================================================================
+   04 | SHARED NAVIGATION | MULTIPLE PAGES
+   HTML SELECTORS: nav.navbar, .navbar-brand img, .nav-link, .dropdown-menu
+   PURPOSE: Sticky navigation, logo sizing, link hover and desktop/mobile layouts.
+   ============================================================================ */
+
+.sticky-top {
+  transition: box-shadow 0.3s ease;
+}
+
+/* Navbar Logo */
+.navbar-brand img {
+  width: 180px;
+  height: auto;
+  object-fit: contain;
+}
+
+.navbar .navbar-nav .nav-link {
+  margin-right: 10px;
+  padding: 8px;
+  color: var(--bs-dark);
+  font-size: 16px;
+  font-weight: 500;
+  outline: none;
+}
+
+.navbar .navbar-nav .nav-link:hover,
+.navbar .navbar-nav .nav-link.active {
+  color: var(--ssp-ocean);
+  background-color: rgba(18, 75, 130, 0.13);
+  border-radius: 5px;
+}
+
+.navbar .dropdown-toggle::after {
+  border: none;
+  content: "\f107";
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  vertical-align: middle;
+  margin-left: 8px;
+}
+
+@media (max-width: 991.98px) {
+  .navbar .navbar-nav .nav-link {
+    margin-right: 0;
+    padding: 10px 10px;
+  }
+
+  .navbar .navbar-nav {
+    margin-top: 15px;
+    border-top: 1px solid #eeeeee;
+  }
+}
+
+@media (min-width: 992px) {
+
+  .navbar {
+    height: 100px;
+  }
+
+  .navbar-brand img {
+    max-height: 65px;
+    width: auto;
+  }
+
+  .navbar .nav-item .dropdown-menu {
+    display: block;
+    border: none;
+    margin-top: 0;
+    top: 150%;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.5s;
+  }
+
+  .navbar .nav-item:hover .dropdown-menu {
+    top: 100%;
+    visibility: visible;
+    transition: 0.5s;
+    opacity: 1;
+  }
+}
+
+/* ============================================================================
+   05 | SHARED PAGE HEADER & CAROUSEL | MULTIPLE PAGES
+   HTML SELECTORS: .page-header, .header-carousel, .carousel-caption, .breadcrumb-item
+   PURPOSE: Hero image overlay, header spacing, breadcrumbs and carousel captions.
+   ============================================================================ */
+@media (min-width: 992px) {
+
+  .header-carousel,
+  .page-header {
+    margin-top: -34px;
+  }
+}
+
+.carousel-caption {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  background: rgba(7, 27, 53, 0.52);
+  z-index: 1;
+}
+
+@media (max-width: 767.98px) {
+  #header-carousel .carousel-item {
+    position: relative;
+    min-height: 450px;
+  }
+
+  #header-carousel .carousel-item img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.page-header {
+  background: linear-gradient(rgba(7, 27, 53, 0.56), rgba(7, 27, 53, 0.56)),
+    url(../img/testimonial.jpg) center center no-repeat;
+  background-size: cover;
+}
+
+.page-header .breadcrumb-item+.breadcrumb-item::before {
+  color: var(--bs-white);
+}
+
+.page-header .breadcrumb-item,
+.page-header .breadcrumb-item a {
+  font-size: 18px;
+  color: var(--bs-white);
+}
+
+/* ============================================================================
+   06 | SHARED FEATURE COMPONENTS | WHERE USED
+   HTML SELECTORS: .feature, .feature-row, .feature-item, .experience
+   PURPOSE: Feature banner, feature rows, progress bars and tab styles.
+   ============================================================================ */
+.feature {
+  background: linear-gradient(rgba(7, 27, 53, 0.56), rgba(7, 27, 53, 0.56)),
+    url(../img/feature.jpg) left center no-repeat;
+  background-size: cover;
+}
+
+.feature-row {
+  box-shadow: 0 0 45px rgba(0, 0, 0, 0.08);
+}
+
+.feature-item {
+  border-color: rgba(0, 0, 0, 0.03) !important;
+}
+
+.experience .progress {
+  height: 5px;
+}
+
+.experience .progress .progress-bar {
+  width: 0px;
+  transition: 3s;
+}
+
+.experience .nav-pills .nav-link {
+  color: var(--bs-dark);
+}
+
+.experience .nav-pills .nav-link.active {
+  color: #ffffff;
+}
+
+.experience .tab-content hr {
+  width: 30px;
+}
+
+/* ============================================================================
+   07 | SHARED ABOUT COMPONENTS | ABOUT / WHERE USED
+   HTML SELECTORS: .about-fact, .btn-play, .modal-video
+   PURPOSE: Circular fact badges, play button animation and video modal.
+   ============================================================================ */
+.about-fact {
+  width: 220px;
+  height: 220px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+}
+
+@media (min-width: 576px) {
+  .about-fact.mt-n130 {
+    margin-top: -130px;
+  }
+}
+
+.btn-play {
+  position: relative;
+  display: block;
+  box-sizing: content-box;
+  width: 36px;
+  height: 46px;
+  border-radius: 100%;
+  border: none;
+  outline: none !important;
+  padding: 18px 20px 20px 28px;
+  background: var(--ssp-magenta);
+}
+
+.btn-play:before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 50%;
+  transform: translateX(-50%) translateY(-50%);
+  display: block;
+  width: 90px;
+  height: 90px;
+  background: var(--ssp-magenta);
+  border-radius: 100%;
+  animation: pulse-border 1500ms ease-out infinite;
+}
+
+.btn-play:after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  transform: translateX(-50%) translateY(-50%);
+  display: block;
+  width: 90px;
+  height: 90px;
+  background: var(--ssp-magenta);
+  border-radius: 100%;
+  transition: all 200ms;
+}
+
+.btn-play span {
+  display: block;
+  position: relative;
+  z-index: 3;
+  width: 0;
+  height: 0;
+  left: 3px;
+  border-left: 30px solid #ffffff;
+  border-top: 18px solid transparent;
+  border-bottom: 18px solid transparent;
+}
+
+@keyframes pulse-border {
+  0% {
+    transform: translateX(-50%) translateY(-50%) translateZ(0) scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(-50%) translateY(-50%) translateZ(0) scale(2);
+    opacity: 0;
+  }
+}
+
+.modal-video .modal-dialog {
+  position: relative;
+  max-width: 800px;
+  margin: 60px auto 0 auto;
+}
+
+.modal-video .modal-body {
+  position: relative;
+  padding: 0px;
+}
+
+.modal-video .close {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  right: 0px;
+  top: -30px;
+  z-index: 999;
+  font-size: 30px;
+  font-weight: normal;
+  color: #ffffff;
+  background: #000000;
+  opacity: 1;
+}
+
+/* ============================================================================
+   08 | SHARED SERVICES | WHERE USED
+   HTML SELECTORS: .container-service, .service-item, .icon-box-primary
+   PURPOSE: Service card background, hover fill animation and icon treatment.
+   ============================================================================ */
+.container-service {
+  position: relative;
+}
+
+.container-service::before {
+  position: absolute;
+  content: "";
+  background: var(--bs-light);
+  width: 100%;
+  height: 100%;
+  left: 0px;
+  top: 0px;
+  clip-path: polygon(0 0, 100% 0, 100% 30%, 0 70%);
+  z-index: -1;
+}
+
+.service-item {
+  position: relative;
+  height: 100%;
+  padding: 55px 35px;
+  background: var(--ssp-surface-alt);
+  box-shadow: 0 0 45px rgba(0, 0, 0, 0.05);
+}
+
+.service-item::before {
+  position: absolute;
+  content: "";
+  width: 100%;
+  height: 0;
+  left: 0;
+  bottom: 0;
+  transition: 0.5s;
+  background: var(--ssp-ocean);
+}
+
+.service-item:hover::before {
+  height: 100%;
+  top: 0;
+}
+
+.service-item * {
+  position: relative;
+  transition: 0.5s;
+  z-index: 1;
+}
+
+.service-item:hover h5,
+.service-item:hover p {
+  color: var(--bs-white);
+}
+
+.service-item:hover .icon-box-primary::before {
+  background: var(--ssp-purple);
+}
+
+.service-item:hover .icon-box-primary i {
+  color: var(--bs-white) !important;
+}
+
+/* ============================================================================
+   09 | SHARED TEAM COMPONENTS | WHERE USED
+   HTML SELECTORS: .container-team, .team-item, .team-social
+   PURPOSE: Team section decoration and social overlay on hover.
+   ============================================================================ */
+.container-team {
+  position: relative;
+}
+
+.container-team::before {
+  position: absolute;
+  content: "";
+  background: var(--bs-light);
+  width: 100%;
+  height: 100%;
+  left: 0px;
+  top: 0px;
+  clip-path: polygon(0 70%, 100% 30%, 100% 100%, 0% 100%);
+  z-index: -1;
+}
+
+.team-item {
+  background: var(--bs-white);
+  box-shadow: 0 0 45px rgba(0, 0, 0, 0.05);
+}
+
+.team-item .team-social {
+  position: absolute;
+  width: 0;
+  height: 100%;
+  top: 0;
+  right: 0;
+  transition: 0.5s;
+  background: var(--ssp-purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.team-item:hover .team-social {
+  width: 100%;
+  left: 0;
+}
+
+.team-item .team-social .btn {
+  opacity: 0;
+  transition: 0.5s;
+}
+
+.team-item:hover .team-social .btn {
+  opacity: 1;
+}
+
+/* ============================================================================
+   10 | SHARED TESTIMONIALS | WHERE USED
+   HTML SELECTORS: .testimonial, .testimonial-item, .testimonial-carousel
+   PURPOSE: Testimonial background, profile image and carousel navigation.
+   ============================================================================ */
+.testimonial {
+  background: linear-gradient(rgba(7, 27, 53, 0.56), rgba(7, 27, 53, 0.56)),
+    url(../img/testimonial.jpg) left center no-repeat;
+  background-size: cover;
+}
+
+.testimonial-item img {
+  width: 80px !important;
+  height: 80px !important;
+  border-radius: 60px;
+}
+
+.testimonial-carousel .owl-nav {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+}
+
+.testimonial-carousel .owl-nav .owl-prev,
+.testimonial-carousel .owl-nav .owl-next {
+  margin-left: 15px;
+  color: var(--bs-primary);
+  font-size: 30px;
+  line-height: 0;
+  transition: 0.5s;
+}
+
+.testimonial-carousel .owl-nav .owl-prev:hover,
+.testimonial-carousel .owl-nav .owl-next:hover {
+  color: var(--bs-dark);
+}
+
+/* ============================================================================
+   11 | SHARED CONTACT | CONTACT / WHERE USED
+   HTML SELECTORS: .contact-info
+   PURPOSE: Responsive dashed divider in contact information.
+   ============================================================================ */
+@media (min-width: 992px) {
+  .contact-info::after {
+    position: absolute;
+    content: "";
+    width: 0px;
+    height: 100%;
+    top: 0;
+    left: 50%;
+    border-left: 1px dashed rgba(255, 255, 255, 0.2);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .contact-info::after {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 0px;
+    top: 50%;
+    left: 0;
+    border-top: 1px dashed rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* ============================================================================
+   12 | SHARED FOOTER | MULTIPLE PAGES
+   HTML SELECTORS: .footer, .footer .btn.btn-link, .copyright
+   PURPOSE: Footer image overlay, link styles and copyright strip.
+   ============================================================================ */
+/* Footer background */
+.footer {
+    background: var(--ssp-navy) !important;
+}
+
+/* Company logo */
+.footer-brand img {
+    max-width: 210px;
+    height: auto;
+}
+
+/* Company description */
+.footer-description {
+    max-width: 520px;
+    font-family: var(--sp-font-body);
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.72);
+    text-align: left;
+}
+
+/* Quick Links heading */
+.footer-title {
+    font-family: var(--sp-font-heading);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--bs-white);
+}
+
+/* Quick Links container */
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+/* Quick Links */
+.footer-links a {
+    font-family: var(--sp-font-body);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+    color: var(--ssp-cyan);
+}
+
+/* Social media buttons */
+.footer-social .btn {
+    color: var(--bs-white);
+    background: transparent;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.footer-social .btn:hover,
+.footer-social .btn:focus-visible {
+    background-color: var(--ssp-ocean);
+    border-color: var(--ssp-ocean);
+    color: var(--bs-white);
+}
+
+/* Copyright strip */
+.copyright {
+    background-color: var(--ssp-navy) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.copyright p,
+.copyright span {
+    font-family: var(--sp-font-body);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.copyright a {
+    color: var(--bs-white);
+    text-decoration: none;
+}
+
+.copyright a:hover {
+    color: var(--ssp-cyan);
+}
+
+/* Tablet and mobile */
+@media (max-width: 991.98px) {
+    .footer-brand img {
+        max-width: 190px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .footer-description {
+        font-size: 14px;
+    }
+
+    .footer-title {
+        font-size: 18px;
+    }
+
+    .footer-links a {
+        font-size: 14px;
+    }
+
+    .copyright p,
+    .copyright span {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-links a,
+    .footer-social .btn {
+        transition: none;
+    }
+}
+
+
+/* ============================================================================
+   15 | GLOBAL TYPOGRAPHY | ALL PAGES USING THIS STYLE.CSS
+   HTML SELECTORS: body, h1-h6, .h1-.h6, .navbar, .btn
+   PURPOSE: Apply temporary Inter body font and Plus Jakarta Sans heading font.
+   FONT VARIABLES: --sp-font-body and --sp-font-heading in section 01.
+   FONT LOADING: aboutus.html loads both families via Google Fonts in <head>.
+   NOTE: Other HTML pages must load the same fonts to avoid fallback rendering.
+   NOTE: Bootstrap's original fonts may differ; this stylesheet loads after it.
+   ============================================================================ */
+
+body {
+  font-family: var(--sp-font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+  font-family: var(--sp-font-heading);
+}
+
+.navbar,
+.btn {
+  font-family: var(--sp-font-body);
+}
