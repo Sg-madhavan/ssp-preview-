@@ -1,0 +1,257 @@
+
+/* =====================================================
+   PAGE: ourteam.html
+   SECTION: Veteran Leadership Team
+   COMPONENT: Leadership Profile Cards
+   ===================================================== */
+
+.sp-team-section {
+    background-color: var(--bs-white);
+}
+
+/* Page introduction */
+.sp-team-intro {
+    max-width: 900px;
+}
+
+.sp-team-intro h1 {
+    font-family: var(--sp-font-heading);
+    font-size: clamp(30px, 3vw, 42px);
+    font-weight: 700;
+    color: var(--ssp-navy);
+    margin-bottom: 20px;
+}
+
+.sp-team-intro p {
+    font-family: var(--sp-font-body);
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--ssp-navy);
+    text-align: left;
+}
+
+.sp-team-strength strong {
+    color: var(--ssp-ocean);
+}
+
+/* Leadership card */
+.sp-team-card {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    padding: 26px;
+
+    background-color: var(--bs-white);
+    border: 1px solid rgba(18, 75, 130, 0.15);
+    border-radius: 12px;
+
+    box-shadow: 0 2px 5px rgba(7, 27, 53, 0.04);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.sp-team-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(7, 27, 53, 0.09);
+}
+
+/* Card header */
+.sp-team-card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+/* Temporary photo placeholder */
+.sp-team-photo {
+    width: 72px;
+    height: 72px;
+    flex: 0 0 72px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--ssp-purple);
+    color: var(--bs-white);
+    border-radius: 10px;
+
+    font-family: var(--sp-font-heading);
+    font-size: 20px;
+    font-weight: 700;
+
+    overflow: hidden;
+}
+
+/* Future headshots */
+.sp-team-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+}
+
+/* Leader name */
+.sp-team-card-header h2 {
+    font-family: var(--sp-font-heading);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ssp-navy);
+
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+/* Leader title */
+.sp-team-card-header p {
+    font-family: var(--sp-font-body);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ssp-purple);
+
+    text-align: left;
+    margin-bottom: 0;
+}
+
+/* Focus badge */
+.sp-team-focus {
+    margin-bottom: 18px;
+}
+
+.sp-team-focus span {
+    display: inline-block;
+    padding: 6px 12px;
+
+    background-color: var(--ssp-surface-alt);
+    border-radius: 50px;
+
+    font-family: var(--sp-font-body);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ssp-ocean);
+}
+
+/* Biography preview */
+.sp-team-description {
+    flex-grow: 1;
+
+    font-family: var(--sp-font-body);
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--ssp-navy);
+
+    text-align: left;
+    margin-bottom: 24px;
+}
+
+/* Card footer */
+.sp-team-card-footer {
+    padding-top: 15px;
+    border-top: 1px solid rgba(18, 75, 130, 0.10);
+
+    font-family: var(--sp-font-body);
+    font-size: 13px;
+    color: var(--ssp-purple);
+}
+
+
+/* =====================================================
+   PAGE: ourteam.html
+   COMPONENT: Biography Links and Modal
+   ===================================================== */
+
+.sp-team-bio-link {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ssp-ocean);
+    font-family: var(--sp-font-body);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sp-team-bio-link:hover,
+.sp-team-bio-link:focus-visible {
+    color: var(--ssp-purple);
+    text-decoration: underline;
+}
+
+.sp-team-bio-modal {
+    border: 0;
+    border-radius: 14px;
+}
+
+.sp-team-bio-modal .modal-header {
+    border-bottom: 1px solid rgba(18, 75, 130, 0.12);
+}
+
+.sp-team-bio-modal .modal-body {
+    padding: 24px;
+}
+
+.sp-team-bio-modal .modal-body p {
+    text-align: left;
+    line-height: 1.8;
+}
+
+
+/* Pending profile */
+.sp-team-card-pending {
+    border-style: dashed;
+}
+
+/* Tablet */
+@media (max-width: 991.98px) {
+    .sp-team-card {
+        padding: 22px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 575.98px) {
+    .sp-team-card {
+        padding: 20px;
+    }
+
+    .sp-team-card-header {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .sp-team-photo {
+        width: 58px;
+        height: 58px;
+        flex-basis: 58px;
+        font-size: 16px;
+    }
+
+    .sp-team-card-header h2 {
+        font-size: 16px;
+    }
+
+    .sp-team-card-header p {
+        font-size: 12px;
+    }
+
+    .sp-team-description {
+        font-size: 13px;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .sp-team-card {
+        transition: none;
+    }
+
+    .sp-team-card:hover {
+        transform: none;
+    }
+}
