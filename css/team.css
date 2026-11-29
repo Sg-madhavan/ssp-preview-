@@ -1,0 +1,239 @@
+/* team.css | SanSphere — shared theme and component styles */
+/* Leadership introduction */
+.sp-team-section {
+    background-color: var(--bs-white);
+}
+
+.sp-team-intro {
+    max-width: 900px;
+}
+
+.sp-team-intro h1 {
+    font-family: var(--sp-font-heading);
+    font-size: var(--sp-fs-h1);
+    font-weight: 700;
+    color: var(--ssp-dark);
+    margin-bottom: 20px;
+}
+
+.sp-team-intro p {
+    font-family: var(--sp-font-body);
+    font-size: var(--sp-fs-base);
+    line-height: 1.8;
+    color: var(--ssp-dark);
+    text-align: left;
+}
+
+.sp-team-strength strong {
+    color: var(--ssp-primary);
+}
+
+/* Leadership cards */
+.sp-team-card {
+
+    min-width: 0;
+    padding: 26px;
+
+    border: 1px solid rgba(var(--ssp-primary-rgb), 0.15);
+    border-radius: 12px;
+
+    box-shadow: var(--sp-shadow-card);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.sp-team-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sp-shadow-card-hover);
+}
+
+.sp-team-card-header {
+
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.sp-team-card-header > div:last-child {
+    min-width: 0;
+}
+
+.sp-team-photo {
+    width: 72px;
+    height: 72px;
+    flex: 0 0 72px;
+
+    background-color: var(--ssp-primary);
+    color: var(--bs-white);
+    border-radius: 10px;
+
+    font-family: var(--sp-font-heading);
+    font-size: 20px;
+    font-weight: 700;
+
+}
+
+.sp-team-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+}
+
+.sp-team-card-header h2 {
+    font-family: var(--sp-font-heading);
+    font-size: clamp(1.25rem, 2vw, 1.375rem);
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ssp-dark);
+
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+.sp-team-card-header p {
+    font-family: var(--sp-font-body);
+    font-size: var(--sp-fs-sm);
+    line-height: 1.5;
+    color: var(--ssp-primary);
+
+    text-align: left;
+    margin-bottom: 0;
+
+    font-weight: var(--sp-fw-bold);
+}
+
+.sp-team-focus {
+    margin-bottom: 18px;
+}
+
+.sp-team-focus span {
+    display: inline-block;
+    padding: 6px 12px;
+
+    background-color: var(--ssp-surface-alt);
+    border-radius: 50px;
+
+    font-family: var(--sp-font-body);
+    font-size: var(--sp-fs-xs);
+    font-weight: var(--sp-fw-bold);
+    color: var(--ssp-primary);
+}
+
+.sp-team-description {
+
+    font-family: var(--sp-font-body);
+    font-size: var(--sp-fs-medium);
+    line-height: 1.7;
+    color: var(--ssp-dark);
+
+    margin-bottom: 24px;
+}
+
+.sp-team-card-footer {
+    padding-top: 15px;
+    border-top: 1px solid rgba(var(--ssp-primary-rgb), 0.10);
+
+    font-family: var(--sp-font-body);
+    font-size: 13px;
+    color: var(--ssp-primary);
+}
+
+/* Biography modal */
+.sp-team-bio-link {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ssp-primary);
+    font-family: var(--sp-font-body);
+    font-size: 13px;
+    font-weight: var(--sp-fw-bold);
+    cursor: pointer;
+}
+
+.sp-team-bio-link:hover,
+.sp-team-bio-link:focus-visible {
+    color: var(--ssp-primary);
+    text-decoration: underline;
+}
+
+.sp-team-bio-modal {
+    border: 0;
+    border-radius: 14px;
+}
+
+.sp-team-bio-modal .modal-header {
+    border-bottom: 1px solid rgba(var(--ssp-primary-rgb), 0.12);
+}
+
+.sp-team-bio-modal .modal-body {
+    padding: 24px;
+}
+
+.sp-team-bio-modal .modal-body p {
+    text-align: left;
+    line-height: 1.8;
+}
+
+.sp-team-card-pending {
+    border-style: dashed;
+}
+
+@media (max-width: 991.98px) {
+    .sp-team-card {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .sp-team-card {
+        padding: 20px;
+    }
+
+    .sp-team-card-header {
+        gap: 12px;
+    }
+
+    .sp-team-photo {
+        width: 58px;
+        height: 58px;
+        flex-basis: 58px;
+        font-size: 16px;
+    }
+
+    .sp-team-card-header h2 {
+        font-size: clamp(1.25rem, 2vw, 1.375rem);
+    }
+
+    .sp-team-card-header p {
+        font-size: var(--sp-fs-sm);
+    
+    font-weight: var(--sp-fw-bold);
+}
+
+    .sp-team-description {
+        font-size: var(--sp-fs-medium);
+    }
+}
+
+/* Stack the photo and name on narrow phones. */
+@media (max-width: 399.98px) {
+    .sp-team-card-header {
+        flex-direction: column;
+    }
+
+    .sp-team-card {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sp-team-card {
+        transition: none;
+    }
+
+    .sp-team-card:hover {
+        transform: none;
+    }
+}
