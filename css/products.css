@@ -1,0 +1,170 @@
+/* =========================================
+   PRODUCTS PAGE: PRODUCT MILESTONE TIMELINE
+   File: products.html
+========================================= */
+.sp-pipeline {
+    background: var(--ssp-bg);
+    color: var(--sp-text-color);
+}
+.sp-pipeline-intro { max-width: 850px; }
+.sp-pipeline h2, .sp-pipeline-card h3 { color: var(--ssp-primary); }
+.sp-pipeline-label {
+    color: var(--ssp-accent);
+    font-size: var(--sp-fs-xs);
+    font-weight: var(--sp-fw-bold);
+    letter-spacing: .08em;
+}
+.sp-pipeline-divider {
+    width: 50px;
+    height: 3px;
+    background: var(--ssp-accent);
+}
+/* Central line and alternating cards */
+.sp-pipeline-timeline {
+    --pipeline-gap: 36px;
+    --pipeline-node: 18px;
+    position: relative;
+}
+.sp-pipeline-timeline::before {
+    content: "";
+    position: absolute;
+    top: 30px;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: var(--ssp-lavender);
+}
+.sp-pipeline-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--pipeline-gap) minmax(0, 1fr);
+    align-items: start;
+    margin-bottom: 12px;
+}
+.sp-pipeline-item:last-child { margin-bottom: 0; }
+.sp-pipeline-date {
+    grid-column: 1;
+    grid-row: 1;
+    text-align: right;
+    padding-top: 18px;
+    color: var(--ssp-primary);
+    font-size: var(--sp-fs-lg);
+    font-weight: var(--sp-fw-bold);
+    line-height: var(--sp-lh-heading);
+}
+.sp-pipeline-node {
+    position: absolute;
+    top: 21px;
+    left: 50%;
+    width: var(--pipeline-node);
+    height: var(--pipeline-node);
+    transform: translateX(-50%);
+    border: 3px solid var(--ssp-bg);
+    border-radius: 50%;
+    background: var(--ssp-primary);
+    box-shadow: 0 0 0 2px var(--ssp-lavender);
+    z-index: 1;
+}
+.sp-pipeline-card {
+    position: relative;
+    grid-column: 3;
+    grid-row: 1;
+    background: var(--ssp-surface);
+    border: 1px solid var(--ssp-border);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+.sp-pipeline-card::before {
+    content: "";
+    position: absolute;
+    top: 29px;
+    right: 100%;
+    width: calc(var(--pipeline-gap) / 2);
+    height: 2px;
+    background: var(--ssp-lavender);
+}
+.sp-pipeline-item:nth-child(even) .sp-pipeline-card { grid-column: 1; }
+.sp-pipeline-item:nth-child(even) .sp-pipeline-date {
+    grid-column: 3;
+    text-align: left;
+}
+.sp-pipeline-item:nth-child(even) .sp-pipeline-card::before {
+    right: auto;
+    left: 100%;
+}
+.sp-pipeline-card h3 { font-size: var(--sp-fs-xl); }
+.sp-pipeline-card p:not(.sp-pipeline-label), .sp-pipeline-card li, .sp-pipeline-market {
+    font-size: var(--sp-fs-medium);
+    line-height: var(--sp-lh-body);
+}
+/* Launched milestone */
+.sp-pipeline-launched .sp-pipeline-date { color: var(--sp-accent-green); }
+.sp-pipeline-launched .sp-pipeline-node { background: var(--sp-accent-green); }
+/* Highlighted partnering opportunity */
+.sp-pipeline-partner .sp-pipeline-card {
+    background: var(--ssp-surface-alt);
+    border: 2px solid var(--ssp-secondary);
+}
+.sp-pipeline-partner .sp-pipeline-node { background: var(--ssp-accent); }
+.sp-pipeline-partner .sp-pipeline-date { color: var(--ssp-accent); }
+.sp-pipeline-checklist i { color: var(--sp-accent-green); }
+.sp-pipeline-filing, .sp-pipeline-market { border-top: 1px solid var(--ssp-lavender); }
+.sp-pipeline-filing, .sp-pipeline-market dd {
+    color: var(--ssp-primary);
+    font-weight: var(--sp-fw-bold);
+}
+/* Original ANDA statement */
+.sp-pipeline-summary { 
+    background: var(--ssp-primary);
+    border-radius: 8px;
+ }
+
+.sp-pipeline-summary h3 {
+    color: var(--ssp-lavender);
+    font-size: var(--sp-fs-sm);
+    letter-spacing: .08em;
+}
+
+.sp-pipeline-summary p { color: var(--ssp-bg); }
+/* Single-sided timeline on tablets and phones */
+@media (max-width: 991.98px) {
+    .sp-pipeline-timeline { --pipeline-gap: 36px; }
+    .sp-pipeline-timeline::before, .sp-pipeline-node { left: 9px; }
+    .sp-pipeline-timeline::before { top: 14px; }
+    .sp-pipeline-node { top: 5px; }
+    .sp-pipeline-item { grid-template-columns: var(--pipeline-gap) minmax(0, 1fr); }
+    .sp-pipeline-item .sp-pipeline-date,
+    .sp-pipeline-item:nth-child(even) .sp-pipeline-date {
+        grid-column: 2;
+        grid-row: 1;
+        padding-top: 0;
+        margin-bottom: 10px;
+        text-align: left;
+    }
+    .sp-pipeline-item .sp-pipeline-card,
+    .sp-pipeline-item:nth-child(even) .sp-pipeline-card {
+        grid-column: 2;
+        grid-row: 2;
+    }
+    .sp-pipeline-item .sp-pipeline-card::before { display: none; }
+}
+
+/* Match the approved timeline: end the line at the final node. */
+.sp-pipeline-item:last-child::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 39px;
+    bottom: 0;
+    width: 4px;
+    transform: translateX(-50%);
+    background: var(--ssp-bg);
+}
+.sp-pipeline-partner .sp-pipeline-label {
+    color: var(--ssp-accent);
+    font-weight: var(--sp-fw-bold);
+}
+@media (max-width: 991.98px) {
+    .sp-pipeline-item:last-child::after { left: 9px; top: 23px; }
+}
