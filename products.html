@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8" />
-  <title>SanSphere Pharma - About Us</title>
+  <title>SanSphere Pharma - Products</title>
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <meta content="" name="keywords" />
   <meta content="" name="description" />
@@ -17,16 +17,12 @@
   <!-- Google Web Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Red+Rose:wght@600;700&display=swap"
-    rel="stylesheet" />
-
   <!-- Icon Font Stylesheet -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.4/font/bootstrap-icons.css" />
 
   <!-- Libraries Stylesheet -->
   <link href="lib/animate/animate.min.css" rel="stylesheet" />
-  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet" />
 
   <!-- Customized Bootstrap Stylesheet -->
   <link href="css/bootstrap.min.css" rel="stylesheet" />
@@ -34,6 +30,7 @@
   <!-- Template Stylesheet -->
   <link href="css/style.css" rel="stylesheet" />
   <link href="css/component.css" rel="stylesheet">
+  <link href="css/products.css" rel="stylesheet">
 </head>
 
 <body>
@@ -46,10 +43,10 @@
 
   <!-- navbar Start -->
   <nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top p-0">
-    <a href="index.html" class="navbar-brand d-flex align-items-center px-4 px-lg-5">
+    <a href="index.html" class="navbar-brand d-flex align-items-center px-3 px-xl-5">
       <img src="img/Sanphere Pharma.png" class="img-fluid" alt="SanSphere Pharma" />
     </a>
-    <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+    <button type="button" class="navbar-toggler me-3" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
       <span class="navbar-toggler-icon"></span>
     </button>
 
@@ -81,135 +78,97 @@
   </div>
   <!-- Page Header End -->
 
-  <!-- List of Products Start -->
-  <div class="container-fluid container-service py-5">
-    <div class="container">
-      <h1 class="display-6 mb-3">&nbsp;&nbsp;List of Products</h1>
-      <div class="row g-5">
-        <div class="col-lg-12 wow fadeIn" data-wow-delay="0.1s">
-          <div class="row g-0">
-            <div class="col-12">
-              <img class="img-fluid" src="img/products1.png" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <!-- List of Products End -->
-
-  <!-- Features Start -->
-  <div class="container-fluid feature mt-5 wow fadeInUp" data-wow-delay="0.1s">
-    <div class="container">
-      <div class="row g-0">
-        <div class="col-lg-6 pt-lg-5">
-          <div class="bg-white p-5 mt-lg-5">
-            <h1 class="display-6 mb-4 wow fadeIn" data-wow-delay="0.3s">
-              Key Activities
-            </h1>
-            <div class="row g-5 pt-2 mb-5">
-              <ul>
-                <li>Raw material sourcing.</li>
-                <li>Early development and Pre- formulation capabilities.</li>
-                <li>Formulation and Analytical development capabilities.</li>
-                <li>Protype formulation capabilities.</li>
-                <li>
-                  Process development, validation, and scale up capabilities.
-                </li>
-                <li>Regulatory support (dossier filling and approval).</li>
-                <li>Commercial manufacturing support.</li>
+  <!-- Product Pipeline Start -->
+  <main>
+    <section class="sp-pipeline pb-5" aria-labelledby="pipeline-title">
+      <div class="container">
+        <header class="sp-pipeline-intro text-center mx-auto mb-5">
+          <span class="sp-pipeline-label">TRACK RECORD &amp; PIPELINE</span>
+          <h2 id="pipeline-title" class="mt-2 mb-3">Product Milestones and Path Forward</h2>
+          <div class="sp-pipeline-divider mx-auto mb-4" aria-hidden="true"></div>
+          <p class="mb-0">Our product pipeline reflects our progress across complex generic pharmaceutical development, commercialization and strategic partnerships. The following milestones highlight our development programs, key achievements and anticipated regulatory filings.</p>
+        </header>
+        <ol class="sp-pipeline-timeline list-unstyled mb-5">
+          <!-- Milestone 01 -->
+          <li class="sp-pipeline-item sp-pipeline-launched">
+            <div class="sp-pipeline-date">Launched</div>
+            <span class="sp-pipeline-node" aria-hidden="true"></span>
+            <article class="sp-pipeline-card p-3 p-md-4">
+              <p class="sp-pipeline-label mb-2">US MARKET</p>
+              <h3 class="mb-3">OTC Oral Solution</h3>
+              <p class="mb-0">AERO, our generic of a Goody’s® brand product, launched in the US.</p>
+            </article>
+          </li>
+          <!-- Milestone 02 -->
+          <li class="sp-pipeline-item">
+            <div class="sp-pipeline-date">Nov 2026</div>
+            <span class="sp-pipeline-node" aria-hidden="true"></span>
+            <article class="sp-pipeline-card p-3 p-md-4">
+              <p class="sp-pipeline-label mb-2">FEE-FOR-SERVICE</p>
+              <h3 class="mb-3">Oral Anticoagulant Tablets</h3>
+              <p class="mb-0">A US company brought in our development experts for formulation, BE and NG-tube studies, and dossier compilation. ANDA filing Dec 2026.</p>
+            </article>
+          </li>
+          <!-- Milestone 03 -->
+          <li class="sp-pipeline-item">
+            <div class="sp-pipeline-date">Q2 2027</div>
+            <span class="sp-pipeline-node" aria-hidden="true"></span>
+            <article class="sp-pipeline-card p-3 p-md-4">
+              <p class="sp-pipeline-label mb-2">CARDIOLOGY</p>
+              <h3 class="mb-3">Rare-Disease Soft Gelatin Capsules</h3>
+              <p class="mb-0">Poorly soluble API in a softgel fill, so polymorph control and dissolution matching are critical. ANDA filing Q2 2027.</p>
+            </article>
+          </li>
+          <!-- Milestone 04 -->
+          <li class="sp-pipeline-item sp-pipeline-partner">
+            <div class="sp-pipeline-date">Aug 2027</div>
+            <span class="sp-pipeline-node" aria-hidden="true"></span>
+            <article class="sp-pipeline-card p-3 p-md-4">
+              <p class="sp-pipeline-label mb-2">PARTNERING OPPORTUNITY</p>
+              <h3 class="mb-3">Spinosad Topical Suspension</h3>
+              <ul class="sp-pipeline-checklist list-unstyled mb-3">
+                <li class="d-flex gap-2 mb-2"><i class="fas fa-check mt-1" aria-hidden="true"></i><span>Q1/Q2 sameness completed</span></li>
+                <li class="d-flex gap-2 mb-2"><i class="fas fa-check mt-1" aria-hidden="true"></i><span>Development in place</span></li>
+                <li class="d-flex gap-2 mb-2"><i class="fas fa-check mt-1" aria-hidden="true"></i><span>IVRT and Q3 methods in place</span></li>
+                <li class="d-flex gap-2 mb-2"><i class="fas fa-check mt-1" aria-hidden="true"></i><span>Scale-up in Dec 2026 / Jan 2027</span></li>
               </ul>
-            </div>
-            <a class="btn btn-primary py-3 px-5 wow fadeIn" data-wow-delay="0.5s" href="products.html">Explore More</a>
-          </div>
-        </div>
-        <div class="col-lg-6">
-          <div class="row h-100 align-items-end">
-            <div class="col-12 wow fadeIn" data-wow-delay="0.3s">
-              <div class="d-flex align-items-center justify-content-center" style="min-height: 300px">
-                <button type="button" class="btn-play" data-bs-toggle="modal"
-                  data-src="https://www.youtube.com/embed/ePbXAexhOB4?si=YAe-7VBaAPNqhN0z" data-bs-target="#videoModal">
-                  <span></span>
-                </button>
-              </div>
-            </div>
-            <div class="col-12">
-              <div class="bg-primary p-5">
-                <div class="experience mb-4 wow fadeIn" data-wow-delay="0.3s">
-                  <div class="d-flex justify-content-between mb-2">
-                    <span class="text-white">Better Affordability</span>
-                    <span class="text-white">98%</span>
-                  </div>
-                  <div class="progress">
-                    <div class="progress-bar bg-dark" role="progressbar" aria-valuenow="98" aria-valuemin="0"
-                      aria-valuemax="100"></div>
-                  </div>
-                </div>
-                <div class="experience mb-4 wow fadeIn" data-wow-delay="0.4s">
-                  <div class="d-flex justify-content-between mb-2">
-                    <span class="text-white">Better Global Availability</span>
-                    <span class="text-white">95%</span>
-                  </div>
-                  <div class="progress">
-                    <div class="progress-bar bg-dark" role="progressbar" aria-valuenow="95" aria-valuemin="0"
-                      aria-valuemax="100"></div>
-                  </div>
-                </div>
-                <div class="experience mb-0 wow fadeIn" data-wow-delay="0.5s">
-                  <div class="d-flex justify-content-between mb-2">
-                    <span class="text-white">Better Therapy</span>
-                    <span class="text-white">99%</span>
-                  </div>
-                  <div class="progress">
-                    <div class="progress-bar bg-dark" role="progressbar" aria-valuenow="99" aria-valuemin="0"
-                      aria-valuemax="100"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+              <p class="sp-pipeline-filing pt-3 mb-3">ANDA filing: August 2027</p>
+              <a href="contact.html" class="btn btn-primary w-100 px-4 py-2">Discuss partnering <i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+            </article>
+          </li>
+          <!-- Milestone 05 -->
+          <li class="sp-pipeline-item">
+            <div class="sp-pipeline-date">Q1 &amp; Q4 2027</div>
+            <span class="sp-pipeline-node" aria-hidden="true"></span>
+            <article class="sp-pipeline-card p-3 p-md-4">
+              <p class="sp-pipeline-label mb-2">INDIA &amp; US</p>
+              <h3 class="mb-3">Diagnostic Dye for Injection</h3>
+              <p>Lyophilized imaging dye for injection.</p>
+              <dl class="sp-pipeline-market mb-0 pt-3">
+                <div class="d-flex flex-wrap justify-content-between gap-2 mb-2"><dt>India (Launch)</dt><dd class="mb-0">Q1 2027</dd></div>
+                <div class="d-flex flex-wrap justify-content-between gap-2"><dt>US (Filing)</dt><dd class="mb-0">Q4 2027</dd></div>
+              </dl>
+            </article>
+          </li>
+          <!-- Milestone 06 -->
+          <li class="sp-pipeline-item">
+            <div class="sp-pipeline-date">Q1 2028</div>
+            <span class="sp-pipeline-node" aria-hidden="true"></span>
+            <article class="sp-pipeline-card p-3 p-md-4">
+              <p class="sp-pipeline-label mb-2">CO-DEVELOPMENT</p>
+              <h3 class="mb-3">Complex-API Powder for Oral Suspension</h3>
+              <p class="mb-0">Complex API, where the binding study is the critical step. ANDA filing expected Q1 2028.</p>
+            </article>
+          </li>
+        </ol>
+        <aside class="sp-pipeline-summary p-4 p-lg-5" aria-label="On approved ANDAs">
+          <h3 class="mb-2">ON APPROVED ANDAs</h3>
+          <p class="mb-0">Our programs reach filing from November 2026 through Q1 2028. The leadership team has already taken 100+ ANDAs to approval in earlier roles.</p>
+        </aside>
       </div>
-    </div>
-  </div>
-  <!-- Features End -->
-  <!-- Video Modal Start -->
-  <div class="modal modal-video fade" id="videoModal" tabindex="-1" aria-labelledby="exampleModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content rounded-0">
-        <div class="modal-header">
-          <h3 class="modal-title" id="exampleModalLabel">Youtube Video</h3>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <!-- 16:9 aspect ratio -->
-          <div class="ratio ratio-16x9">
-            <iframe class="embed-responsive-item" src="" id="video" allowfullscreen allowscriptaccess="always"
-              allow="autoplay"></iframe>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <!-- Video Modal End -->
-
-  <!-- List of Products Start -->
-  <div class="container-fluid container-service py-5">
-    <div class="container">
-      <h1 class="display-6 mb-3">&nbsp;&nbsp;List of Products</h1>
-      <div class="row g-5">
-        <div class="col-lg-12 wow fadeIn" data-wow-delay="0.1s">
-          <div class="row g-0">
-            <div class="col-12">
-              <img class="img-fluid" src="img/products2.png" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <!-- List of Products End -->
+    </section>
+  </main>
+  <!-- Product Pipeline End -->
 
   <!-- footer start -->
   <footer class="container-fluid footer bg-dark text-white-50 pt-5">
@@ -261,7 +220,7 @@
             Quick Links
           </h4>
 
-          <nav class="footer-links" aria-label="Footer navigation">
+          <nav class="footer-links d-flex flex-column align-items-start" aria-label="Footer navigation">
 
             <a href="aboutus.html">About Us</a>
             <a href="products.html">Products</a>
@@ -316,10 +275,9 @@
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
   <script src="lib/wow/wow.min.js"></script>
-  <script src="lib/easing/easing.min.js"></script>
+
   <script src="lib/waypoints/waypoints.min.js"></script>
-  <script src="lib/counterup/counterup.min.js"></script>
-  <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
   <!-- Template Javascript -->
   <script src="js/main.js"></script>
 </body>
